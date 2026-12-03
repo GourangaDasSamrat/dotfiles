@@ -1,4 +1,11 @@
+# Dependencies & Build Outputs
+node_modules/
+docs/.vitepress/{cache,dist}/
+
+# VS Code User Data (macOS & Linux)
+vscode/**/User/{workspaceStorage,profiles,History}/
+vscode/**/User/chatLanguageModels.json
+
+# Zsh
 zsh/.config/zsh/.zsh_plugins.zsh
-node_modules
-docs/.vitepress/cache
-docs/.vitepress/dist
+zsh/.config/zsh/zcompdump*
