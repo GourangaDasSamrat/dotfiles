@@ -85,6 +85,7 @@
   "breadcrumbs.filePath": "last",
   "editor.accessibilitySupport": "off",
   "editor.hover.delay": 250,
+  "editor.autoIndent": "advanced",
   "editor.autoIndentOnPaste": true,
   "editor.stickyScroll.enabled": true,
   "editor.smoothScrolling": true,
@@ -93,6 +94,8 @@
   "editor.cursorWidth": 5,
   "editor.cursorSurroundingLines": 8,
   "editor.cursorSurroundingLinesStyle": "all",
+
+  "editor.textMateWebAssembly": true,
 
   // minimap
   "editor.minimap.autohide": "mouseover",
@@ -574,17 +577,18 @@
   "todo-tree.general.statusBar": "none",
 
   // github copilot
-  "chat.viewSessions.orientation": "stacked",
-  "chat.tips.enabled": false,
-  "github.copilot.enable": {
-    "*": false
-  },
-  "chat.tools.urls.autoApprove": {
-    "https://code.visualstudio.com": true,
-    "https://github.com/microsoft/vscode/wiki/*": true,
-    "https://docs.github.com": true
-  },
-  "chat.stickyScroll.enabled": true,
+  "chat.disableAIFeatures": true,
+  // "chat.viewSessions.orientation": "stacked",
+  // "chat.tips.enabled": false,
+  // "github.copilot.enable": {
+  //   "*": false
+  // },
+  // "chat.tools.urls.autoApprove": {
+  //   "https://code.visualstudio.com": true,
+  //   "https://github.com/microsoft/vscode/wiki/*": true,
+  //   "https://docs.github.com": true
+  // },
+  // "chat.stickyScroll.enabled": true,
 
   // json schema download
   "json.schemaDownload.trustedDomains": {
