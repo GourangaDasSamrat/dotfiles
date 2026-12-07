@@ -7,8 +7,7 @@ pager:
 aliases:
   # --- General Shortcuts ---
   co: pr checkout
-  prs: >-
-    pr list --author "@me" --state all --limit 500 --json number,title,state,createdAt,updatedAt --template '{{tablerow "NUMBER" "TITLE" "STATE" "CREATED" "UPDATED"}}{{range .}}{{$c := "red"}}{{if eq .state "OPEN"}}{{$c = "green"}}{{else if eq .state "MERGED"}}{{$c = "magenta"}}{{end}}{{tablerow (printf "#%v" .number) .title (.state | autocolor $c) (timeago .createdAt) (timeago .updatedAt)}}{{end}}'
+  prs: '!bash "$HOME/.config/gh/scripts/prs.sh" "$@"'
   open: repo view --web
 
   # --- Present (Current Activity) ---

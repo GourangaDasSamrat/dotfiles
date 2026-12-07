@@ -35,6 +35,7 @@ gh last-year-languages  # Top 5 languages used in the previous year
 
 ```bash
 gh prs                  # Your PRs in the current repo with status
+gh prs <username>       # Another user's PRs in the current repo
 gh open                 # Open the current repo in your default browser
 gh co                   # Interactive PR checkout
 ```
