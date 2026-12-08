@@ -27,6 +27,7 @@ CROSS_PLATFORM_TOOLS=(
   "duf"
   "fd|fd-find"
   "ripgrep"
+  "sd|rust-sd"
   "fzf"
 
   "jq"
