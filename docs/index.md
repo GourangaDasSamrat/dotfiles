@@ -29,6 +29,9 @@ features:
   - title: Git Workflow
     details: Conventional commits, the pre-push guard, signing and the alias set.
     link: /git/workflow
+  - title: Linux
+    details: Themes, icons, shortcuts and keymap tweaks for any standard Linux desktop environment.
+    link: /linux/desktop-customization
   - title: Termux
     details: Native desktop setup and proot-distro guides for Ubuntu, Arch Linux, Alpine and Fedora.
     link: /termux/native-desktop

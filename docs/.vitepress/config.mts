@@ -48,6 +48,12 @@ export default defineConfig({
         ],
       },
       {
+        text: "Linux",
+        items: [
+          { text: "Desktop Customization", link: "/linux/desktop-customization" },
+        ],
+      },
+      {
         text: "Termux",
         items: [
           { text: "Native Desktop", link: "/termux/native-desktop" },

@@ -36,29 +36,9 @@ desktop start   # Start XFCE Desktop + Termux-X11
 desktop stop    # Stop XFCE Desktop + Termux-X11
 ```
 
-### Install Desktop Themes and Icons
-
-```bash
-mkdir -p ~/.themes && cd ~/.themes
-wget https://github.com/vinceliuice/MacTahoe-gtk-theme/raw/refs/heads/main/release/MacTahoe-Dark.tar.xz
-tar -xf MacTahoe-Dark.tar.xz
-rm -rf MacTahoe-Dark.tar.xz
-
-git clone https://github.com/vinceliuice/MacTahoe-icon-theme
-cd MacTahoe-icon-theme
-./install.sh -t default -d ~/.icons
-rm -rf ../MacTahoe-icon-theme
-
-mkdir -p ~/.local/share/xfce4/terminal/colorschemes
-cd ~/.local/share/xfce4/terminal/colorschemes
-wget https://github.com/dracula/xfce4-terminal/raw/refs/heads/master/Dracula.theme
-
-mkdir -p ~/.local/share/gtksourceview-4/styles
-cd ~/.local/share/gtksourceview-4/styles
-wget https://github.com/dracula/mousepad/raw/refs/heads/master/dracula.xml
-```
-
 ## Customization
+
+> Desktop themes, icons, keyboard shortcuts and keymap tweaks that work on any Linux desktop environment are in [Linux Desktop Customization](/linux/desktop-customization).
 
 ### Install Termux Theme
 
@@ -94,24 +74,4 @@ Add the following line:
 
 ```bash
 pinentry-program $PREFIX/bin/pinentry-gnome3
-```
-
-## Keyboard Shortcuts
-
-| Function             | Command                   | Shortcut      |
-| -------------------- | ------------------------- | ------------- |
-| Application Launcher | `rofi -show drun`         | `ALt+Space`   |
-| Clipboard Manager    | `xfce4-clipman-history`   | `Super+Alt+V` |
-| Main Menu            | `xfce4-popup-whiskermenu` | `Super`       |
-
-## Keymap
-
-> All things here are need to add in autostart menu.
-
-1. Set `caps_lock` key as `esc`
-
-```
-Name	    : Caps to Esc
-Description : Remaps Caps Lock to Escape
-Command	    : sh -c "sleep 2 && setxkbmap -option '' && setxkbmap -layout us -option caps:escape"
 ```
