@@ -124,6 +124,10 @@
        # Export log - saves git history to a file for backup or review
   el = "!sh -c 'git log > git_history.txt'"
   gone = !git fetch --prune && git branch -vv | awk '/: gone]/ {print $1}' | xargs -r git branch -D
+       # Contributors - lists unique authors and co-authors of a folder as Name <email> (defaults to current folder)
+  contributors = "!f() { cd \"${GIT_PREFIX:-.}\" && git log --format='%aN <%aE>%n%(trailers:key=Co-authored-by,valueonly,unfold)' -- \"${1:-.}\" | sed '/^$/d' | sort -u; }; f"
+       # Co-authors - same list as contributors, each line prefixed with Co-authored-by: for pasting into a commit message
+  coauthors = "!f() { cd \"${GIT_PREFIX:-.}\" && git contributors \"${1:-.}\" | sed 's/^/Co-authored-by: /'; }; f"
 
 # Local configuration override - includes machine-specific settings (e.g., credentials from gh CLI)
 [include]

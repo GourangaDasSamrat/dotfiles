@@ -107,20 +107,22 @@ and pushes still go through your SSH key. The SSH command pins
 
 ## Aliases
 
-| Alias           | What it does                                                   |
-| --------------- | -------------------------------------------------------------- |
-| `git lg`        | Pretty graph log with hashes, refs, relative dates and authors |
-| `git lga`       | The same graph across all branches                             |
-| `git today`     | Commits since midnight, with times                             |
-| `git yesterday` | Yesterday's commits                                            |
-| `git lastmonth` | Commits from the past month                                    |
-| `git monthstat` | Commit counts per author for the past month                    |
-| `git mine`      | Graph log of your own commits only                             |
-| `git last`      | Full details of the most recent commit                         |
-| `git undo`      | Soft-reset the last commit, keeping your changes staged        |
-| `git unstage`   | Unstage everything (`git reset HEAD --`)                       |
-| `git gone`      | Delete local branches whose remote branch is gone              |
-| `git el`        | Export the full log to `git_history.txt`                       |
+| Alias              | What it does                                                   |
+| ------------------ | -------------------------------------------------------------- |
+| `git lg`           | Pretty graph log with hashes, refs, relative dates and authors |
+| `git lga`          | The same graph across all branches                             |
+| `git today`        | Commits since midnight, with times                             |
+| `git yesterday`    | Yesterday's commits                                            |
+| `git lastmonth`    | Commits from the past month                                    |
+| `git monthstat`    | Commit counts per author for the past month                    |
+| `git mine`         | Graph log of your own commits only                             |
+| `git last`         | Full details of the most recent commit                         |
+| `git undo`         | Soft-reset the last commit, keeping your changes staged        |
+| `git unstage`      | Unstage everything (`git reset HEAD --`)                       |
+| `git gone`         | Delete local branches whose remote branch is gone              |
+| `git contributors` | Unique authors and co-authors of a folder as `Name <email>`    |
+| `git coauthors`    | The same list with `Co-authored-by:` in front of each line     |
+| `git el`           | Export the full log to `git_history.txt`                       |
 
 ::: warning
 `git gone` runs `git fetch --prune` and then `git branch -D` on every branch
