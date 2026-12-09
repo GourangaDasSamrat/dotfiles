@@ -7,7 +7,13 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!cliff.toml", "!CHANGELOG.md", "!docs/pnpm-lock.yaml", "!**/*.md"]
+    "includes": [
+      "**",
+      "!cliff.toml",
+      "!CHANGELOG.md",
+      "!docs/pnpm-lock.yaml",
+      "!**/*.md"
+    ]
   },
   "formatter": {
     "enabled": true,
