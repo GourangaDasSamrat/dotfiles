@@ -1,3 +1,22 @@
+## [1.7.0] - 2026-12-09
+
+### 🚀 Features
+
+- *(gh)* Add username support to gh prs command (Gouranga Das Samrat)
+- *(software)* Add sd to cross-platform tools (Gouranga Das Samrat)
+- *(git)* Add contributors and coauthors aliases (Gouranga Das Samrat)
+
+### 📚 Documentation
+
+- Add linux desktop customization guide (Gouranga Das Samrat)
+
+### ⚙️ Miscellaneous Tasks
+
+- *(biome)* Update schema version to 2.6.9 (Gouranga Das Samrat)
+- *(gitignore)* Ignore build and IDE artifacts (Gouranga Das Samrat)
+- *(vscode)* Update settings and biome schema (Gouranga Das Samrat)
+- *(format)* Replace prettier with biome (Gouranga Das Samrat)
+- *(biome)* Fix formatting issue in biome.json (Gouranga Das Samrat)
 ## [1.6.0] - 2026-11-24
 
 ### 🚀 Features
