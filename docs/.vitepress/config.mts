@@ -50,7 +50,10 @@ export default defineConfig({
       {
         text: "Linux",
         items: [
-          { text: "Desktop Customization", link: "/linux/desktop-customization" },
+          {
+            text: "Desktop Customization",
+            link: "/linux/desktop-customization",
+          },
         ],
       },
       {

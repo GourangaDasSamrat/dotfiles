@@ -49,7 +49,9 @@ module.exports = async ({ github, context, core }) => {
 
   for (const r of reports) {
     const title = `Software install failing on ${r.name}`;
-    const existing = openIssues.find((i) => i.title === title && !i.pull_request);
+    const existing = openIssues.find(
+      (i) => i.title === title && !i.pull_request,
+    );
 
     if (r.outcome === "success") {
       if (!existing) continue;

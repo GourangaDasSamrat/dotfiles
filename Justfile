@@ -25,13 +25,7 @@ docs-serve:
 
 # Format Biome-supported files.
 format-biome:
-        fd -e js -e jsx -e ts -e tsx -e mjs -e cjs -e mts -e cts -e json -e jsonc -e css -e scss -e less \
-                -X biome format --write
-
-# Format files that Biome does not handle well.
-format-prettier:
-        fd -e md -e mdx -e yml -e yaml -e toml -e html -e htm \
-                -X pnpx prettier --write
+    biome format --write .
 
 # Format shell scripts.
 format-shell:
@@ -39,4 +33,4 @@ format-shell:
                 -X shfmt -w
 
 # Format the whole repository.
-format: format-biome format-prettier format-shell
+format: format-biome format-shell

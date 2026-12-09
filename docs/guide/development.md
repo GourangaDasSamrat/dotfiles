@@ -5,7 +5,7 @@ Working on the dotfiles themselves.
 ## Formatting
 
 ```bash
-just format    # biome + prettier + shfmt across the repo
+just format    # biome + shfmt across the repo
 ```
 
 ## Commits

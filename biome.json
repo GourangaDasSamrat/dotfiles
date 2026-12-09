@@ -6,7 +6,8 @@
     "useIgnoreFile": false
   },
   "files": {
-    "ignoreUnknown": false
+    "ignoreUnknown": false,
+    "includes": ["**", "!cliff.toml", "!CHANGELOG.md", "!docs/pnpm-lock.yaml", "!**/*.md"]
   },
   "formatter": {
     "enabled": true,

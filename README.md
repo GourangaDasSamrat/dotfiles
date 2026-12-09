@@ -135,7 +135,7 @@ _every tool wears the same dracula_
 <br/>
 
 ```bash
-just format    # biome + prettier + shfmt across the repo
+just format    # biome + shfmt across the repo
 ```
 
 commits follow [conventional commits](https://www.conventionalcommits.org), and the docs site rebuilds from `docs/` on every push to `main`. details in [development](https://dotfiles.gouranga.eu.org/guide/development).
