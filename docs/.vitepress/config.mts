@@ -64,6 +64,7 @@ export default defineConfig({
           { text: "Arch Linux (proot)", link: "/termux/proot-setup-archlinux" },
           { text: "Alpine (proot)", link: "/termux/proot-setup-alpine" },
           { text: "Fedora (proot)", link: "/termux/proot-setup-fedora" },
+          { text: "Gentoo (proot)", link: "/termux/proot-setup-gentoo" },
         ],
       },
       {

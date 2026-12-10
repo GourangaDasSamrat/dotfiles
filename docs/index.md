@@ -33,7 +33,7 @@ features:
     details: Themes, icons, shortcuts and keymap tweaks for any standard Linux desktop environment.
     link: /linux/desktop-customization
   - title: Termux
-    details: Native desktop setup and proot-distro guides for Ubuntu, Arch Linux, Alpine and Fedora.
+    details: Native desktop setup and proot-distro guides for Ubuntu, Arch Linux, Alpine, Fedora and Gentoo.
     link: /termux/native-desktop
   - title: VS Code
     details: Running VS Code in Termux, custom keybindings and the extension list.

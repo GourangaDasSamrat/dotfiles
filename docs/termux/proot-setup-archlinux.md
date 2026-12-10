@@ -7,7 +7,7 @@ Quick setup guide for running Arch Linux ARM inside proot (on Termux) with a reg
 Run in your host shell (Termux):
 
 ```bash
-apt update -y && apt upgrade -y
+apt update && apt upgrade -y
 apt install proot-distro
 proot-distro install danhunsaker/archlinuxarm:latest
 ```

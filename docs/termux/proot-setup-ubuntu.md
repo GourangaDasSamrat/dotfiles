@@ -7,7 +7,7 @@ Quick setup guide for running Ubuntu inside proot (on Termux) with a regular sud
 Run in your host shell (Termux):
 
 ```bash
-apt update -y && apt upgrade -y
+apt update && apt upgrade -y
 apt install proot-distro
 proot-distro install ubuntu
 ```
