@@ -101,6 +101,33 @@ result with `git diff` before committing).
 version in your working tree. Always check `git diff` afterwards.
 :::
 
+## VS Code first run
+
+VS Code create it's own config the first time it start, and
+that file then blocks Stow. Do it in this order:
+
+1. Open the app once so it creates its config.
+2. Delete the file it created:
+
+   ```bash
+   rm ~/.config/Code/User/settings.json
+   rm ~/.config/Code/User/keybindings.json
+   ```
+
+   On macOS the VS Code file is
+   `~/Library/Application Support/Code/User/settings.json`.
+   `~/Library/Application Support/Code/User/keybindings.json`.
+
+3. Link the packages:
+
+   ```bash
+   cd ~/dotfiles
+   stow -d vscode -t ~ vscode-linux      # vscode-mac on macOS
+   ```
+
+`install.sh` links both for you, so this only matters when either app has already
+been opened on the machine.
+
 ## Adding a new package
 
 1. Create the folder and mirror the home-directory path:
