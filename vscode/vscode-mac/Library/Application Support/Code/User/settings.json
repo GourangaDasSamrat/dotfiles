@@ -319,6 +319,7 @@
   // Markdown
   "markdown.validate.enabled": true,
   "markdown.occurrencesHighlight.enabled": true,
+  "markdown-mermaid.interactiveEditing.enabled": true,
 
   // Toml
   "evenBetterToml.formatter.alignEntries": true,
