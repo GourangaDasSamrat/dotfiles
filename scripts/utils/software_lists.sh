@@ -113,8 +113,6 @@ ARCH_TOOLS=(
   "cloudflared"
   "pkgfile"
   "helix"
-
-  "ghostty"
 )
 
 # ------------------------------------------------------------------------------
@@ -184,7 +182,6 @@ TERMUX_TOOLS=(
 
   "code-oss"
   "bruno"
-  "ghostty"
   "firefox"
   "mousepad"
   "galculator"
@@ -198,6 +195,4 @@ TERMUX_TOOLS=(
   "cloudflared"
   "openssl-tool"
   "xdg-utils"
-  "mpv-x"
-  "python-yt-dlp"
 )
