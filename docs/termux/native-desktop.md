@@ -17,7 +17,7 @@ Update the system and install essential packages:
 ```bash
 apt update && apt upgrade -y
 apt install x11-repo tur-repo -y
-apt install git curl termux-x11-nightly pulseaudio ttf-jetbrains-mono-nerd -y
+apt install git curl termux-x11-nightly termux-services termux-api pulseaudio ttf-jetbrains-mono-nerd -y
 
 apt install xfce4 xfce4-whiskermenu-plugin xfce4-clipman-plugin xfce4-screenshooter xfce4-docklike-plugin xfce4-panel-profiles xfce4-taskmanager xorg-setxkbmap -y
 ```
@@ -34,6 +34,22 @@ chmod +x $HOME/dotfiles/docs/termux/native-desktop.sh
 ```bash
 desktop start   # Start XFCE Desktop + Termux-X11
 desktop stop    # Stop XFCE Desktop + Termux-X11
+```
+
+### SSH
+
+### Register ssh-agent in `termux-services`
+
+```bash
+sv-enable ssh-agent
+sv up ssh-agent
+```
+
+### Unregister sshd in `termux-services`
+
+```bash
+sv down sshd
+sv-disable sshd
 ```
 
 ## Customization
