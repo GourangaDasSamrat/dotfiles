@@ -3,16 +3,17 @@ export GPG_TTY=$(tty)
 
 # ZSH completion cache
 ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump"
-mkdir -p ~/.cache/zsh
+[[ -d ~/.cache/zsh ]] || mkdir -p ~/.cache/zsh
 
 # Some oh-my-zsh plugins expect $ZSH_CACHE_DIR to already
 # be set — normally oh-my-zsh.sh does this; we do it ourselves for antidote.
 export ZSH_CACHE_DIR="$HOME/.cache/oh-my-zsh"
-mkdir -p "$ZSH_CACHE_DIR/completions"
+[[ -d "$ZSH_CACHE_DIR/completions" ]] || mkdir -p "$ZSH_CACHE_DIR/completions"
 
 # Add System site-functions/vendor-completions in $fpath
 typeset -U fpath
 local -a sys_comp_dirs=(
+	$ZSH_CACHE_DIR/completions						      # OMZ completions
 	/data/data/com.termux/files/usr/share/zsh/{site-functions,vendor-completions} # Termux
 	/usr/share/zsh/{site-functions,vendor-completions,functions}                  # Linux & Mac
 	/opt/homebrew/share/zsh/site-functions                                        # Apple silicon chip

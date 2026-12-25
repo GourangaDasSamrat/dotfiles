@@ -1,10 +1,10 @@
 #!/usr/bin/env zsh
 # --- Termux Specific Environment Variables ---
 if [[ -d $PREFIX ]]; then
-	export SSH_AUTH_SOCK="$PREFIX/var/run/ssh-agent.socket" # SSH agent socket path
-	export SSL_CERT_FILE=$PREFIX/etc/tls/cert.pem 		# Path to SSL certificates
-	export XDG_DATA_HOME=$HOME/.local/share       		# Unix base directory
-	export TZ=Asia/Dhaka                          		# Set timezone
+	export SSH_AUTH_SOCK=$PREFIX/var/run/ssh-agent.socket   # SSH agent socket path
+	export SSL_CERT_FILE=$PREFIX/etc/tls/cert.pem           # Path to SSL certificates
+	export XDG_DATA_HOME=$HOME/.local/share                 # Unix base directory
+	export TZ=Asia/Dhaka                                    # Set timezone
 fi
 
 # --- Editor & Pager ---

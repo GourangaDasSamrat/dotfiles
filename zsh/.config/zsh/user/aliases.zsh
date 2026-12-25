@@ -5,7 +5,6 @@ if [[ -d $PREFIX ]]; then
 	  alias lf="cd $PREFIX/var/lib/proot-distro/containers/debian/rootfs/home/gouranga"
   fi
 
-  (($+commands[xdg-utils-xdg-open])) && alias xdg-open=xdg-utils-xdg-open
   alias af="cd /storage/emulated/0"
 fi
 
@@ -38,7 +37,7 @@ alias lock-vault="gpg-connect-agent reloadagent /bye > /dev/null 2>&1"
 if (($+commands[eza])); then
 	alias ls='eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions'
 	alias lt='eza --tree -a -I ".git|node_modules|target|.venv"'
-  alias ll='eza -lh --icons=always'
+	alias ll='eza -lh --icons=always'
 fi
 alias la='ls -A'
 
