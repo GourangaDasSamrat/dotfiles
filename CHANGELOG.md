@@ -1,3 +1,22 @@
+## [1.8.0] - 2026-12-25
+
+### 🚀 Features
+
+- *(termux)* Configure SSH_AUTH_SOCK and document ssh-agent setup (Gouranga Das Samrat)
+
+### 🐛 Bug Fixes
+
+- *(zsh)* Improve completion setup and clean up aliases (Gouranga Das Samrat)
+
+### 📚 Documentation
+
+- *(guide)* Add VS Code first‑run instructions (Gouranga Das Samrat)
+- *(termux)* Add Gentoo proot setup guide (Gouranga Das Samrat)
+
+### ⚙️ Miscellaneous Tasks
+
+- *(config)* Bump biome schema, enable mermaid (Gouranga Das Samrat)
+- *(softwares)* Remove ghostty from archlinux and termux array, and remove mpv-x and python-yt-dlp from termux array (Gouranga Das Samrat)
 ## [1.7.0] - 2026-12-09
 
 ### 🚀 Features
