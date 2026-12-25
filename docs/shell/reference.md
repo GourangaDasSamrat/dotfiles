@@ -84,8 +84,12 @@ external tool for the chosen format must be installed.
 | `pbpaste`          | Prints the clipboard without adding a final newline |
 
 These bring the macOS commands to Linux. In a Wayland session they use
-`wl-clipboard`, otherwise `xclip`. They are only defined when one of the two is
-installed, and macOS keeps its own `pbcopy` and `pbpaste`.
+`wl-clipboard`, with an X display `xclip`, and on Termux without either they use
+`termux-clipboard-set` and `termux-clipboard-get`. They are only defined when one
+of these tools is installed, and macOS keeps its own `pbcopy` and `pbpaste`.
+
+On Termux the fallback needs both the `termux-api` package and the
+[Termux:API](https://github.com/termux/termux-api) Android app.
 
 ```bash
 pwd | pbcopy                        # copy the current path
