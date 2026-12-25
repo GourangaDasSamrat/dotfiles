@@ -16,23 +16,24 @@ command and behaviour the config adds.
 4. sources the modules below **in this order**,
 5. prints the session start time, then loads `~/.zsh_secrets` if it exists.
 
-| Module               | Provides                                                  |
-| -------------------- | --------------------------------------------------------- |
-| `core/env`           | Environment variables, `PATH`, `fnm`, `sccache`, browser  |
-| `core/colors`        | Colour variables and the `_ok` / `_err` / `_warn` helpers |
-| `core/history`       | History settings and the credential filter                |
-| `functions/utils`    | `backup`, the `sudo` wrapper                              |
-| `functions/archive`  | `extract`, `compress`                                     |
-| `functions/chpwd`    | The `cd` hooks                                            |
-| `functions/pkg`      | `apt` / `brew` / `dnf` short forms                        |
-| `plugins/fzf`        | fzf themes, key bindings, previews                        |
-| `plugins/pass`       | `env-save`, `env-load`                                    |
-| `user/aliases`       | All aliases                                               |
-| `functions/security` | `gentoken`, `gensalt`, the vault auto-lock                |
-| `user/overrides`     | The safer `mkdir` and `rm`                                |
-| `functions/whois`    | `dzw`                                                     |
-| `functions/network`  | `serve`, `expose`, `isup`, `inspect`                      |
-| `functions/media`    | `yt`                                                      |
+| Module                | Provides                                                  |
+| --------------------- | --------------------------------------------------------- |
+| `core/env`            | Environment variables, `PATH`, `fnm`, `sccache`, browser  |
+| `core/colors`         | Colour variables and the `_ok` / `_err` / `_warn` helpers |
+| `core/history`        | History settings and the credential filter                |
+| `functions/utils`     | `backup`, the `sudo` wrapper                              |
+| `functions/archive`   | `extract`, `compress`                                     |
+| `functions/chpwd`     | The `cd` hooks                                            |
+| `functions/pkg`       | `apt` / `brew` / `dnf` short forms                        |
+| `plugins/fzf`         | fzf themes, key bindings, previews                        |
+| `plugins/pass`        | `env-save`, `env-load`                                    |
+| `user/aliases`        | All aliases                                               |
+| `functions/security`  | `gentoken`, `gensalt`, the vault auto-lock                |
+| `user/overrides`      | The safer `mkdir` and `rm`                                |
+| `functions/whois`     | `dzw`                                                     |
+| `functions/network`   | `serve`, `expose`, `isup`, `inspect`                      |
+| `functions/media`     | `yt`                                                      |
+| `functions/clipboard` | `pbcopy`, `pbpaste` on Linux                              |
 
 Plugins loaded by antidote: the oh-my-zsh `functions`, `key-bindings`,
 `directories`, `history`, `termsupport` and `completion` libs, the oh-my-zsh `git`
@@ -74,6 +75,23 @@ plugin, `fzf-tab`, `zsh-autosuggestions` and `zsh-syntax-highlighting` (kept las
 also `deb`, `rpm` and `cab`. `compress` offers `tar.gz`, `tar.bz2`, `tar.xz`,
 `tar.zst`, `tar.lz4`, `zip`, `7z`, `rar` and the single-file formats; the
 external tool for the chosen format must be installed.
+
+## Clipboard
+
+| Command            | What it does                                        |
+| ------------------ | --------------------------------------------------- |
+| `pbcopy [file...]` | Copies standard input, or the given files           |
+| `pbpaste`          | Prints the clipboard without adding a final newline |
+
+These bring the macOS commands to Linux. In a Wayland session they use
+`wl-clipboard`, otherwise `xclip`. They are only defined when one of the two is
+installed, and macOS keeps its own `pbcopy` and `pbpaste`.
+
+```bash
+pwd | pbcopy                        # copy the current path
+pbcopy ~/.ssh/id_ed25519.pub        # copy a public key
+pbpaste > notes.txt                 # save the clipboard to a file
+```
 
 ## Network and web
 

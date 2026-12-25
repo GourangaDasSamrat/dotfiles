@@ -52,6 +52,7 @@ zsh_modules=(
 	functions/whois
 	functions/network
 	functions/media
+	functions/clipboard
 )
 
 for mod in "${zsh_modules[@]}"; do

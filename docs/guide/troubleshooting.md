@@ -65,6 +65,7 @@ Identity and signing setup: [Git Workflow](../git/workflow#identity-and-signing)
 | Symptom                                                       | Fix                                                                                                            |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `command not found: serve`, `expose`, `isup`, `inspect`, `yt` | These are defined only when their tools exist. Install `cloudflared`, `httpie`, `openssl`, or `mpv` + `yt-dlp` |
+| `command not found: pbcopy`, `pbpaste`                        | On Linux, install `wl-clipboard` (Wayland) or `xclip` (X11), then open a new terminal                          |
 | `~/.zsh_secrets is not chmod 600`                             | `chmod 600 ~/.zsh_secrets`                                                                                     |
 | First terminal start is slow                                  | Normal once. antidote is cloned to `~/.antidote` and the plugins are fetched, so it needs `git` and internet   |
 | Plugins missing after an interrupted first start              | `rm -rf ~/.antidote`, then open a new terminal so it re-clones                                                 |

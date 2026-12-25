@@ -9,3 +9,6 @@ vscode/**/User/chatLanguageModels.json
 # Zsh
 zsh/.config/zsh/.zsh_plugins.zsh
 zsh/.config/zsh/zcompdump*
+
+# Diff
+*.diff

@@ -19,7 +19,7 @@ apt update && apt upgrade -y
 apt install x11-repo tur-repo -y
 apt install git curl termux-x11-nightly termux-services termux-api pulseaudio ttf-jetbrains-mono-nerd -y
 
-apt install xfce4 xfce4-whiskermenu-plugin xfce4-clipman-plugin xfce4-screenshooter xfce4-docklike-plugin xfce4-panel-profiles xfce4-taskmanager xorg-setxkbmap -y
+apt install xfce4 xfce4-whiskermenu-plugin xfce4-clipman-plugin xfce4-screenshooter xfce4-docklike-plugin xfce4-panel-profiles xfce4-taskmanager xorg-setxkbmap xclip -y
 ```
 
 ### Setup Startup Script
