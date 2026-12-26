@@ -21,13 +21,13 @@ features:
     details: Clone, run the installer and link the configs with GNU Stow on macOS, Linux or Termux.
     link: /guide/getting-started
   - title: Secrets, pass & GPG
-    details: Signed commits, the push guard and env files, all backed by pass.
+    details: Signed commits, email credentials and env files, all backed by pass.
     link: /guide/secrets
   - title: Shell
     details: Every command, alias and automatic behaviour the zsh config adds.
     link: /shell/reference
   - title: Git Workflow
-    details: Conventional commits, the pre-push guard, signing and the alias set.
+    details: Conventional commits, signing and the alias set.
     link: /git/workflow
   - title: Linux
     details: Themes, icons, shortcuts and keymap tweaks for any standard Linux desktop environment.

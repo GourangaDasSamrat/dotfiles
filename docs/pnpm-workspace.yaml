@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: true
+overrides:
+  # VitePress 1.x pins Vite 5, which gets no fix for GHSA-587h-7wmj-h5pm.
+  # Remove once VitePress ships with a patched Vite.
+  vite: ^6.4.6

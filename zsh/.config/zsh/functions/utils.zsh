@@ -8,9 +8,13 @@ backup() {
 		print -- "${COLOR_NORMAL}    Run 'backup --help' for more info${COLOR_RESET}"
 		return 1
 	fi
+	# "src/" would put the archive inside src, and "." has no usable name
+	local target=$1
+	while [[ $target == ?*/ ]]; do target=${target%/}; done
+	[[ ${target:t} == (.|..) ]] && target=${target:A}
 	local timestamp=${(%):-%D{%Y%m%d_%H%M%S}}
-	local backup_name="${1}_backup_${timestamp}.tar.gz"
-	if tar -czf "$backup_name" "$1" 2>/dev/null; then
+	local backup_name="${target}_backup_${timestamp}.tar.gz"
+	if tar -czf "$backup_name" "$target" 2>/dev/null; then
 		_ok "Backup created: ${COLOR_CURSOR}$backup_name${COLOR_RESET}"
 	else
 		_err "Backup failed!"
@@ -18,7 +22,7 @@ backup() {
 	fi
 }
 
-# Shared command runner for functions that wrap a real binary (mkdir, rm).
+# Shared command runner for functions that wrap a real binary (rm).
 # Runs it through sudo when called via the sudo() wrapper below, which flags
 # that with the dynamically scoped _sudo_active.
 _exec_bin() {
@@ -33,7 +37,7 @@ _exec_bin() {
 # Functions that know how to run under sudo; they register in user/overrides.
 typeset -ga _SUDO_AWARE=()
 
-# sudo <cmd> [args]              — also handles `apt i`/`apt rm` and the safer mkdir/rm
+# sudo <cmd> [args]              — also handles `apt i`/`apt rm` and the safer rm
 # sudo only sees binaries, never shell functions, so those would be bypassed.
 # Defined only when sudo exists, so a missing sudo is not highlighted as valid.
 if ((${+commands[sudo]})); then

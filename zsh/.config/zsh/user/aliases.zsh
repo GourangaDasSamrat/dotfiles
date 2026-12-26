@@ -81,7 +81,7 @@ if (($+commands[cargo])); then
 	alias cr='cargo run'
 	alias cb='cargo build'
 	alias ct='cargo test'
-	alias cc='cargo check'
+	alias cck='cargo check'
 	alias cn='cargo new'
 
 	# Cleanup & Docs

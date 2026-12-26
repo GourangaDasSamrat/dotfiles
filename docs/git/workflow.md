@@ -1,7 +1,7 @@
 # Git Workflow
 
-The git setup enforces conventional commits, signs every commit, and puts a
-passphrase guard in front of `git push`. The config is `git/.gitconfig` and the
+The git setup enforces conventional commits, and signs every commit.
+The config is `git/.config/git/config` and the
 hooks are in `git/.config/git/hooks/`, both linked by [GNU Stow](../guide/stow).
 
 Hooks are installed globally through `core.hooksPath = ~/.config/git/hooks`, so they run
@@ -16,7 +16,9 @@ The `commit-msg` hook checks the first line of every commit message against the
 <type>(<scope>): <subject>
 ```
 
-The scope is optional, and the subject must not be empty.
+The scope is optional, and the subject must not be empty. Add `!` before the
+colon to mark a breaking change. `fixup!`, `squash!` and `amend!` commits are
+accepted so that autosquash works.
 
 | Type       | Use it for                                 |
 | ---------- | ------------------------------------------ |
@@ -53,36 +55,11 @@ What else the hook does:
 This is also what feeds the changelog: releases are generated from these commit
 types by [git-cliff](https://git-cliff.org).
 
-## Pre-push guard
-
-The `pre-push` hook asks for a passphrase before anything leaves your machine,
-so an accidental `git push` cannot go through unnoticed.
-
-```text
-$ git push
-Enter Passphrase:
-Verification Successful. Proceeding with push.
-```
-
-It works by reading the expected value from `pass git/push_pass` and comparing it
-with what you type (input is hidden). It aborts when:
-
-- `pass` is not installed,
-- the `git/push_pass` entry is missing or empty, or
-- the typed passphrase does not match.
-
-Create the entry once per machine — see [Secrets, pass & GPG](../guide/secrets#_3-store-the-push-passphrase).
-
-::: tip
-This is a safety latch against mistakes, not an access control. Skip it for a
-single push with `git push --no-verify`.
-:::
-
 ## Identity and signing
 
 Commits are GPG-signed by default (`commit.gpgsign = true`). The shipped config
 contains the author's name, email and key ID, so on your own machine override them
-in `~/.gitconfig.local`. That file is included at the end of `.gitconfig`, which
+in `~/.gitconfig.local`. That file is included at the end of `git/.config/git/config`, which
 makes its values win:
 
 ```ini
@@ -168,4 +145,3 @@ from `pass app/gmail-smtp`.
 | Hook         | Skip with                | Prefer instead                                 |
 | ------------ | ------------------------ | ---------------------------------------------- |
 | `commit-msg` | `git commit --no-verify` | Fix the message; merges and reverts are exempt |
-| `pre-push`   | `git push --no-verify`   | Enter the passphrase                           |

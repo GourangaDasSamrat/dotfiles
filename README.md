@@ -115,7 +115,7 @@ _every tool wears the same dracula_
 <br/>
 
 - **shell** — zsh · starship · fzf-tab · safe `rm` · `serve` / `expose` · `env-save` / `env-load` · history that keeps secrets out
-- **git** — conventional commits enforced · signed · push guard via `pass` · delta · tidy aliases
+- **git** — conventional commits enforced · signed · delta · tidy aliases
 - **vs code** — nine profiles · biome / clangd / gopls / rust-analyzer · snippets · italic ligatures
 - **terminal** — ghostty · two-line starship prompt
 - **and more** — helix · claude code statusline · rofi · usql · mongosh · cspell

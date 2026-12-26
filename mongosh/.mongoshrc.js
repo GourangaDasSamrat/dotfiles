@@ -42,18 +42,31 @@
   );
   console.log("");
 
+  // Ping the server at most once per interval, so the prompt stays fast
+  const PING_INTERVAL_MS = 30000;
+  let lastPing = 0;
+  let isConnected = false;
+
+  function checkConnection() {
+    if (Date.now() - lastPing < PING_INTERVAL_MS) return isConnected;
+
+    isConnected = safe(() => {
+      db.getMongo().getDB("admin").runCommand({ ping: 1 });
+      return true;
+    }, false);
+    lastPing = Date.now();
+    return isConnected;
+  }
+
   // Prompt: [host db]❯  — no boxes, arrows, or extra labels
   globalThis.prompt = function () {
     const dbName = safe(() => db.getName(), "test");
     const host = safe(() => db.getMongo().host, "localhost:27017");
 
-    const isConnected = safe(() => {
-      db.getMongo().getDB("admin").runCommand({ ping: 1 });
-      return true;
-    }, false);
+    const connected = checkConnection();
 
-    const promptChar = isConnected ? "❯" : "✗";
-    const charColor = isConnected ? dracula.green : dracula.red;
+    const promptChar = connected ? "❯" : "✗";
+    const charColor = connected ? dracula.green : dracula.red;
 
     return (
       `${dracula.comment}[${RESET}` +

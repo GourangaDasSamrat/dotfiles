@@ -45,7 +45,9 @@ pass insert app/gmail-smtp
 Paste your Gmail App Password when prompted.
 
 > The `sendemail` config and the credential helper that pulls from pass are
-> already set up in `git/.gitconfig`.
+> already set up in `git/.config/git/config`. The helper is limited to
+> `smtp://smtp.gmail.com:587`; if you change the server or port, change that
+> section name too.
 
 ## 5. Usage
 

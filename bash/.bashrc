@@ -3,7 +3,32 @@
 # ── Environment
 export DOTFILES="$HOME/dotfiles"
 export BAT_THEME="Dracula"
-export PATH="$HOME/go/bin:$HOME/.local/bin:$HOME/.bun/bin:$HOME/.cargo/bin:$PATH"
+# Termux
+if [[ -d "${PREFIX:-}" ]]; then
+  export SSH_AUTH_SOCK="$PREFIX/var/run/ssh-agent.socket"
+  export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem"
+  export XDG_DATA_HOME="$HOME/.local/share"
+  export TZ=Asia/Dhaka
+fi
+# Editor & pager
+export EDITOR=hx
+export VISUAL="$EDITOR"
+export PAGER=less
+export LESS="-R --mouse"
+# Toolchains
+export GOPATH="$HOME/go"
+export GOCACHE="$GOPATH/cache/go-build"
+export BUN_INSTALL="$HOME/.bun"
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export COREPACK_HOME="$HOME/.local/share/corepack"
+export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+export UV_LINK_MODE=copy
+export CARGO_NET_GIT_FETCH_WITH_CLI=true
+export PATH="$PNPM_HOME:$BUN_INSTALL/bin:$HOME/.cargo/bin:$GOPATH/bin:$HOME/.local/bin:$PATH"
+command -v firefox &>/dev/null && export BROWSER=firefox
+# GPG (needed for pinentry and commit signing)
+GPG_TTY="$(tty)"
+export GPG_TTY
 # ── History
 HISTFILE="$HOME/.bash_history"
 HISTSIZE=10000

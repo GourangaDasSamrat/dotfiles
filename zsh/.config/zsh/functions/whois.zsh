@@ -30,7 +30,7 @@ dzw() {
 	fi
 
 	# Header Output
-	echo -n "${COLOR_HEADER}🔍 Querying:${COLOR_TEXT} $domain"
+	echo -n "${COLOR_HEADER} Querying:${COLOR_TEXT} $domain"
 	[[ -n "$target_server" ]] && echo " ${COLOR_NORMAL}via ${COLOR_CURSOR}$target_server" || echo " ${COLOR_NORMAL}(Default)"
 	echo "${COLOR_BORDER}------------------------------------------${COLOR_RESET}"
 

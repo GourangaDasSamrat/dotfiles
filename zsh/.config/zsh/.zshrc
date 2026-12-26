@@ -14,10 +14,10 @@ export ZSH_CACHE_DIR="$HOME/.cache/oh-my-zsh"
 typeset -U fpath
 local -a sys_comp_dirs=(
 	$ZSH_CACHE_DIR/completions						      # OMZ completions
-	/data/data/com.termux/files/usr/share/zsh/{site-functions,vendor-completions} # Termux
+	${PREFIX:+$PREFIX/share/zsh/site-functions}                                   # Termux
+	${PREFIX:+$PREFIX/share/zsh/vendor-completions}                               # Termux
 	/usr/share/zsh/{site-functions,vendor-completions,functions}                  # Linux & Mac
-	/opt/homebrew/share/zsh/site-functions                                        # Apple silicon chip
-	/usr/local/share/zsh/site-functions                                           # Apple intel chip
+	${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh/site-functions}                 # Homebrew
 )
 fpath+=(${^sys_comp_dirs:#^(*#(|/*))})
 
@@ -60,7 +60,7 @@ for mod in "${zsh_modules[@]}"; do
 	if [[ -f "$file" ]]; then
 		source "$file"
 	else
-		echo "⚠️  missing: $file" >&2
+		echo "  missing: $file" >&2
 	fi
 done
 unset zsh_modules mod file
@@ -75,6 +75,6 @@ fi
 # Load local secrets
 if [[ -f "$HOME/.zsh_secrets" ]]; then
 	[[ "$(stat -c %a "$HOME/.zsh_secrets" 2>/dev/null || stat -f %OLp "$HOME/.zsh_secrets")" != "600" ]] &&
-		echo "⚠️  ~/.zsh_secrets is not chmod 600" >&2
+		echo "  ~/.zsh_secrets is not chmod 600" >&2
 	source "$HOME/.zsh_secrets"
 fi

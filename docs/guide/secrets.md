@@ -7,16 +7,9 @@ Several parts of the setup depend on it, so do this once per machine.
 | Piece                   | What it needs                                               |
 | ----------------------- | ----------------------------------------------------------- |
 | Signed commits          | A GPG key, referenced by `user.signingkey`                  |
-| `pre-push` hook         | `pass git/push_pass`                                        |
 | `git send-email`        | `pass app/gmail-smtp` (see [Send Email](../git/send-email)) |
 | `~/.zsh_secrets`        | Any `pass` entries you choose to load as env variables      |
 | `env-save` / `env-load` | A working `pass` store                                      |
-
-::: warning
-Without `pass/git/push_pass`, **every `git push` fails**: the global `pre-push`
-hook stops with `Could not retrieve passphrase from pass`. Set it up before your
-first push, or see [Git Workflow](../git/workflow#pre-push-guard).
-:::
 
 ## 1. Create a GPG key
 
@@ -46,17 +39,9 @@ gpg-connect-agent reloadagent /bye
 pass init <your-gpg-key-id>
 ```
 
-## 3. Store the push passphrase
+## 3. Point git at your key
 
-The `pre-push` hook compares what you type against this entry:
-
-```bash
-pass insert git/push_pass
-```
-
-## 4. Point git at your key
-
-The repository's `.gitconfig` hard-codes the author's identity and signing key.
+The repository's `git/.config/git/config` hard-codes the author's identity and signing key.
 Override them in `~/.gitconfig.local`, which is included last and therefore wins:
 
 ```ini
@@ -73,7 +58,7 @@ git commit --allow-empty -m "chore: test signing"
 git log --show-signature -1
 ```
 
-## 5. Load secrets as environment variables
+## 4. Load secrets as environment variables
 
 Copy the template and lock it down. The shell warns at startup if the file is
 not `chmod 600`.
@@ -92,13 +77,12 @@ load_secret GITHUB_TOKEN    github/token
 ```
 
 `load_secret` reads the entry with `pass` and exports the variable, skipping it
-silently if the entry is missing. The template also includes AWS helpers
-(`aws-mock`, `aws-prod`) that are defined only when the `aws` CLI exists.
+silently if the entry is missing.
 
 `~/.zsh_secrets` is sourced at the very end of `.zshrc`, so it can rely on
 everything else being loaded.
 
-## 6. Move `.env` files in and out of pass
+## 5. Move `.env` files in and out of pass
 
 For project `.env` files, use the two shell helpers:
 
@@ -107,6 +91,8 @@ env-save .env projects/myapp/env        # encrypt .env into pass (multi-line saf
 env-load projects/myapp/env             # write it back to ./.env
 env-load projects/myapp/env .env.local  # ...or to another filename
 ```
+
+`env-load` asks before overwriting a file and writes it with mode `600`.
 
 `env-load` refuses to run when the entry does not exist, and prints how many
 lines it wrote. Keep the resulting `.env` out of version control.
@@ -126,19 +112,24 @@ so an idle session re-locks on its own.
 
 ## What the shell keeps out of history
 
-`~/.zsh_history` skips commands that are likely to carry credentials. Anything
-starting with `pass `, `gpg `, `openssl `, `curl `, `wget `, `psql `,
-`gh auth`, `docker login`, `env-save` or `env-load` is not recorded, and neither
-is any command containing words like `password`, `token`, `api_key` or
-`secret`, `export VAR=...` assignments, URLs with embedded credentials, or
-force-pushes. Prefix a command with a space to skip history manually.
+`~/.zsh_history` skips commands that are likely to carry credentials:
+
+- commands starting with `pass `, `gpg `, `openssl `, `curl `, `wget `, `psql `,
+  `gh auth`, `docker login`, `env-save` or `env-load`
+- commands containing words such as `password`, `secret`, `api_key`, `_token` or
+  `token=`
+- variable assignments such as `FOO=...`, `export FOO=...` or `FOO=... ./run`
+- URLs with embedded credentials, and force-pushes
+
+The filter is a safety net, not a guarantee. Prefix a command with a space to skip
+history manually. It does not clean entries saved earlier, so check
+`~/.zsh_history` once and rotate anything you find there.
 
 ## Troubleshooting
 
 | Symptom                                               | Fix                                                                 |
 | ----------------------------------------------------- | ------------------------------------------------------------------- |
 | `gpg: signing failed: Inappropriate ioctl for device` | `export GPG_TTY=$(tty)` (already in `.zshrc`; check non-zsh shells) |
-| `Could not retrieve passphrase from pass`             | `pass insert git/push_pass`                                         |
 | `~/.zsh_secrets is not chmod 600`                     | `chmod 600 ~/.zsh_secrets`                                          |
 | `pass` asks for a passphrase every time               | The agent cache expired or was locked; unlock once and retry        |
 | `Error: 'pass' is not installed.`                     | Install `pass` with your package manager                            |

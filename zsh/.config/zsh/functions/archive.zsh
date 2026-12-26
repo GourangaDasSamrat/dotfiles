@@ -122,7 +122,10 @@ compress() {
 	}
 	format=${format%% *}
 
-	local output="${input%/}.${format}"
+	# "src/" must not become "src/.tar.gz", and "." has no usable name
+	while [[ $input == ?*/ ]]; do input=${input%/}; done
+	[[ ${input:t} == (.|..) ]] && input=${input:A}
+	local output="${input}.${format}"
 	local -a cmd
 	local -i single_file_only=0
 
@@ -170,21 +173,41 @@ compress() {
 		return 1
 	fi
 
-	print
-	_ok "Compressing ${COLOR_TEXT}'$input'${COLOR_RESET} → ${COLOR_SUCCESS}'$output'${COLOR_RESET}"
-	print
-
-	if ((single_file_only)); then
-		"${cmd[@]}" >"$output"
-	else
-		"${cmd[@]}"
-	fi
-
-	if (($? == 0)); then
-		_ok "Done! Created: ${COLOR_SUCCESS}$output${COLOR_RESET}"
-	else
-		_err "Compression failed"
+	if [[ -d $output ]]; then
+		_err "'$output' is a directory"
 		return 1
 	fi
+	if [[ -e $output ]]; then
+		_yn_prompt "Overwrite '$output'?"
+		((REPLY == 1)) || return 1
+	fi
+
+	# Build in a temp folder: zip/7z/rar would add to an existing archive, and a
+	# failed run must not leave a partial file or destroy the old one.
+	local tmp_dir
+	tmp_dir=$(mktemp -d "${output:h}/.compress.XXXXXX") || return 1
+	local tmp="$tmp_dir/${output:t}"
+	cmd=("${(@)cmd/#%${(b)output}/$tmp}")
+
+	print
+	print -- "${COLOR_NORMAL}  … Compressing ${COLOR_TEXT}'$input'${COLOR_NORMAL} → '$output'${COLOR_RESET}"
+	print
+
+	{
+		if ((single_file_only)); then
+			"${cmd[@]}" >"$tmp"
+		else
+			"${cmd[@]}"
+		fi && mv -f -- "$tmp" "$output"
+
+		if (($? == 0)); then
+			_ok "Done! Created: ${COLOR_SUCCESS}$output${COLOR_RESET}"
+		else
+			_err "Compression failed"
+			return 1
+		fi
+	} always {
+		command rm -rf -- "$tmp_dir"
+	}
 	print
 }

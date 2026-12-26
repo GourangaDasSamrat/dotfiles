@@ -28,17 +28,9 @@ export CARGO_NET_GIT_FETCH_WITH_CLI=true 	 # Use system git for better auth/netw
 # --- Path Management ---
 typeset -U path # Prevent duplicate PATH entries
 
-# Load Homebrew shellenv dynamically using architecture check
-[[ $CPUTYPE == arm64 && -x /opt/homebrew/bin/brew ]] && eval $(/opt/homebrew/bin/brew shellenv) ||
-	[[ -x /usr/local/bin/brew ]] && eval $(/usr/local/bin/brew shellenv)
-
-# LLVM binary path selection
-[[ $CPUTYPE == arm64 && -d /opt/homebrew/opt/llvm/bin ]] && llvm_bin="/opt/homebrew/opt/llvm/bin" ||
-        [[ -d /usr/local/opt/llvm/bin ]] && llvm_bin="/usr/local/opt/llvm/bin"
-
 # Set custom paths
 path=(
-	$llvm_bin        # LLVM binaries
+	${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/opt/llvm/bin} # LLVM binaries (Homebrew)
 	$PNPM_HOME       # pnpm global bin
 	$BUN_INSTALL/bin # Bun binaries
 	$HOME/.cargo/bin # Rust/Cargo binaries
@@ -67,8 +59,8 @@ fi
 # --- Sccache Configuration ---
 if (($+commands[sccache])); then
 	export RUSTC_WRAPPER=sccache
-	export CC=sccache
-	export CXX=sccache
+	export CC="sccache cc"
+	export CXX="sccache c++"
 	export SCCACHE_CACHE_SIZE="10G"
 	export SCCACHE_DIR=$HOME/.local/share/sccache
 fi

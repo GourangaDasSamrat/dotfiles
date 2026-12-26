@@ -37,18 +37,30 @@ env-load() {
 		return 1
 	fi
 
-	# Check if the pass entry actually exists before trying to load
-	if ! pass "$pass_path" >/dev/null 2>&1; then
-		_err "Path '$pass_path' does not exist in your password store."
+	if [[ -d "$target_file" ]]; then
+		_err "'$target_file' is a directory."
 		return 1
 	fi
-
-	# Export content from pass to the target file
-	pass "$pass_path" >"$target_file"
-
-	if [[ $? -eq 0 ]]; then
-		# Showing line count for confirmation (useful for 20-25 variables)
-		local line_count=$(wc -l <"$target_file")
-		echo "${COLOR_HEADER}🚀 Loaded '$pass_path' into '$target_file' ($line_count lines)${COLOR_RESET}"
+	if [[ -e "$target_file" ]]; then
+		_yn_prompt "Overwrite '$target_file'?"
+		((REPLY == 1)) || return 1
 	fi
+
+	# Write to a private temp file first (mktemp creates it with mode 600), so a
+	# failed load leaves the old file untouched.
+	local tmp
+	tmp=$(mktemp "${target_file:h}/.env-load.XXXXXX") || return 1
+	{
+		if ! pass show "$pass_path" >"$tmp"; then
+			_err "Could not load '$pass_path' from your password store."
+			return 1
+		fi
+		mv -f -- "$tmp" "$target_file" || return 1
+	} always {
+		command rm -f -- "$tmp"
+	}
+
+	# Showing line count for confirmation (useful for 20-25 variables)
+	local line_count=$(wc -l <"$target_file")
+	echo "${COLOR_HEADER} Loaded '$pass_path' into '$target_file' ($line_count lines)${COLOR_RESET}"
 }

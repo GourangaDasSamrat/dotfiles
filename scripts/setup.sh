@@ -7,14 +7,25 @@ echo ""
 
 SETUP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Find all .sh files — current dir + subdirs, excluding setup.sh and utils/
-mapfile -t SCRIPTS < <(
+# Find all .sh files — subdirs, excluding setup.sh, install.sh and utils/.
+# install.sh is left out because it only runs the lib/ steps again.
+# lib/ comes first, in dependency order: packages provide wget, 7z and stow.
+LIB_SCRIPTS=()
+for name in softwares wallpapers fonts dotfiles; do
+  LIB_SCRIPTS+=("$SETUP_DIR/lib/$name.sh")
+done
+
+mapfile -t OTHER_SCRIPTS < <(
   find "$SETUP_DIR" \
     -name "*.sh" \
     ! -name "setup.sh" \
+    ! -name "install.sh" \
     ! -path "*/utils/*" \
+    ! -path "$SETUP_DIR/lib/*" \
     -type f | sort
 )
+
+SCRIPTS=("${LIB_SCRIPTS[@]}" "${OTHER_SCRIPTS[@]}")
 
 if [ ${#SCRIPTS[@]} -eq 0 ]; then
   echo "No .sh files found."
@@ -34,11 +45,11 @@ echo "================================"
 echo ""
 
 # shellcheck disable=SC2162
-read -p "Enter script numbers to run (space-separated, e.g., 1 3 4) or type 'all' to run all: " INPUT
+read -p "Enter script numbers to run (space-separated, e.g., 1 3 4) or type 'all' to run all lib/ scripts: " INPUT
 
 if [[ "$INPUT" =~ ^[Aa][Ll][Ll]$ ]]; then
-  echo "Selected: All scripts"
-  SELECTED_SCRIPTS=("${SCRIPTS[@]}")
+  echo "Selected: All lib/ scripts"
+  SELECTED_SCRIPTS=("${LIB_SCRIPTS[@]}")
 else
   # shellcheck disable=SC2162
   read -a SELECTIONS <<<"$INPUT"

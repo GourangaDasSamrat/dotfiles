@@ -1,15 +1,12 @@
 include "colors" {search: "./"};
 
-[.data.viewer.contributionsCollection.contributionCalendar.weeks[].contributionDays[]]
+[.data.viewer.contributionsCollection.contributionCalendar.weeks[].contributionDays[].contributionCount]
+# A run of active days ends at each empty day
+| (reduce .[] as $count ({run: 0, longest: 0};
+    .run = (if $count > 0 then .run + 1 else 0 end)
+    | .longest = ([.longest, .run] | max))) as $totals
+# Current streak: count back from today. An empty today does not break it yet.
 | reverse
-| {current: 0, longest: 0, temp: 0, found_current: false} as $init
-| reduce .[] as $day ($init;
-    if $day.contributionCount > 0 then
-      .temp += 1
-      | (if .found_current == false then .current = .temp else . end)
-      | (if .temp > .longest then .longest = .temp else . end)
-    else
-      (if .temp > 0 then .found_current = true end)
-      | .temp = 0
-    end)
+| (if .[0] == 0 then .[1:] else . end)
+| {current: (index(0) // length), longest: $totals.longest}
 | "\(purple)Current Streak: \(green)\(.current) days\(reset)\n\(purple)Longest Streak: \(cyan)\(.longest) days\(reset)"

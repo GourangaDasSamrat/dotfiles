@@ -26,15 +26,13 @@ zshaddhistory() {
 	local blocked_substrings=(
 		password passwd secret secretkey
 		api_key apikey api_secret
-		access_key access_token auth_token bearer
+		access_key access_token auth_token bearer _token token=
 		private_key privkey client_secret client_id
 		database_url db_password aws_secret aws_access
 		stripe_key twilio_auth webhook_secret signing_secret
 	)
 
 	local blocked_patterns=(
-		'export\ *=*'
-		'[A-Z]*=*'
 		'*authorization*'
 		'*://*:*@*'
 		'*--password*'
@@ -59,7 +57,13 @@ zshaddhistory() {
 	}
 
 	_blocked "$cmd" "${blocked_prefixes[@]}" && return 1
-	_blocked "$lower_cmd" "${blocked_substrings[@]/#/*}" && return 1 # wrap as *sub*
+	local sub
+	for sub in "${blocked_substrings[@]}"; do
+		[[ "$lower_cmd" == *${sub}* ]] && return 1
+	done
+
+	# variable assignments: FOO=..., export FOO=..., FOO=... command
+	[[ "$cmd" =~ '^[[:space:]]*(export[[:space:]]+)?[A-Za-z_][A-Za-z0-9_]*=' ]] && return 1
 
 	for pat in "${blocked_patterns[@]}"; do
 		[[ "$lower_cmd" == ${~pat} ]] && return 1 # ${~pat} enables glob in variable

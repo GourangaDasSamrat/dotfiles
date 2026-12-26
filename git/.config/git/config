@@ -89,8 +89,9 @@
   suppresscc = author
 
 # Credential management - retrieves Gmail SMTP password from pass password manager
-[credential]
-  helper = "!f() { echo \"password=$(pass app/gmail-smtp)\"; }; f"
+# Scoped to Gmail SMTP only, so the password is never offered to another host
+[credential "smtp://smtp.gmail.com:587"]
+  helper = "!f() { if test \"$1\" = get; then echo \"password=$(pass app/gmail-smtp)\"; fi; }; f"
 
 # Git LFS (Large File Storage) configuration - handles large binary files efficiently
 [filter "lfs"]

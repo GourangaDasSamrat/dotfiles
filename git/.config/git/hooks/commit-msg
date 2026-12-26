@@ -3,11 +3,22 @@
 commit_msg_file=$1
 
 # Auto-format bullet points
-# Trim leading spaces/tabs before bullet points (e.g., "  - Solve task" becomes "- Solve task")
-# This ensures a clean and aligned git log.
+# Shift indented bullet lists back to column 0 while keeping the nesting.
+# Stops at the scissors line, so the diff added by `commit -v` is left alone.
 if [ -f "$commit_msg_file" ]; then
-    # Using sed to remove whitespace before hyphens, asterisks, or plus signs at line starts
-    sed 's/^[[:space:]]\+\([-*+]\) /\1 /g' "$commit_msg_file" > "$commit_msg_file.tmp" && mv "$commit_msg_file.tmp" "$commit_msg_file"
+    awk '
+        NR == FNR {
+            if (/^# -+ >8 -+/) nextfile
+            if (match($0, /^[ \t]*[-*+] /)) {
+                indent = RLENGTH - 2
+                if (min == "" || indent < min) min = indent
+            }
+            next
+        }
+        /^# -+ >8 -+/ { done = 1 }
+        !done && min > 0 && match($0, /^[ \t]+/) && RLENGTH >= min { $0 = substr($0, min + 1) }
+        { print }
+    ' "$commit_msg_file" "$commit_msg_file" > "$commit_msg_file.tmp" && mv "$commit_msg_file.tmp" "$commit_msg_file"
 fi
 
 # Get only the first line of the commit message
@@ -23,15 +34,21 @@ if echo "$first_line" | grep -qE "^Revert "; then
         exit 0
 fi
 
+# Skip autosquash commits, `git rebase` folds them into their target
+if echo "$first_line" | grep -qE "^(fixup|squash|amend)! "; then
+        exit 0
+fi
+
 # Conventional commit pattern
 # Matches: type(optional-scope): description
 # or: type: description
+# A "!" before the colon marks a breaking change
 # Where type must be one of: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert
-conventional_pattern='^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .{1,}'
+conventional_pattern='^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\([^()]+\))?!?: .+'
 
 if ! echo "$first_line" | grep -qE "$conventional_pattern"; then
         echo ""
-        echo "❌ ERROR: Commit message does not follow Conventional Commits format!"
+        echo "  ERROR: Commit message does not follow Conventional Commits format!"
         echo ""
         echo "Your commit message (first line):"
         echo "  $first_line"
@@ -66,7 +83,7 @@ fi
 # Check that the subject line is not too long (max 72 characters for the header)
 if [ ${#first_line} -gt 72 ]; then
         echo ""
-        echo "⚠️  WARNING: Commit message header is longer than 72 characters"
+        echo "  WARNING: Commit message header is longer than 72 characters"
         echo "  Current length: ${#first_line}"
         echo "  Consider shortening your commit message"
         echo ""

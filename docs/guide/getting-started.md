@@ -61,10 +61,11 @@ Pick one of two modes.
 
 Optional language tools are **not** part of `install.sh`.
 
-**`setup.sh`** lists every script (`install.sh`, `lib/*`, `sdk-tools/*`), lets you
-type numbers like `1 3 4` or `all`, asks for confirmation, then runs each script
-in its own shell and prints a pass/fail summary. Because each script runs
-separately, one failure does not stop the others.
+**`setup.sh`** lists the `lib/*` and `sdk-tools/*` scripts and lets you type
+numbers like `1 3 4` or `all`. `all` runs only the `lib/*` scripts, so pick
+`sdk-tools/*` by number. It asks for confirmation, runs each script in its own
+shell and prints a pass/fail summary. Because each script runs separately, one
+failure does not stop the others.
 
 ## What gets installed
 
@@ -117,17 +118,18 @@ little slower than the rest.
 
 The installer cannot do these for you:
 
-- **Secrets, `pass` and GPG** — required for signed commits and the push guard.
+- **Secrets, `pass` and GPG** — required for signed commits and `git send-email`.
   See [Secrets, pass & GPG](./secrets).
-- **Git identity** — `git/.gitconfig` carries the author's name, email and
+- **Git identity** — `git/.config/git/config` carries the author's name, email and
   signing key. Override them as described in [Git Workflow](../git/workflow#identity-and-signing).
 - **Opt-in configs** — Helix, Claude Code, rofi and others are not linked by
   default. See [GNU Stow](./stow#opt-in-packages).
 
-## If the installer stops early
+## If the installer reports errors
 
-Every script in `lib/` runs standalone, so you can run the steps one by one and
-see exactly which one fails:
+`install.sh` carries on when a step fails, then names the failed steps and exits
+with status 1. Every script in `lib/` runs standalone, so fix the problem and
+run only that step again:
 
 ```bash
 ./lib/softwares.sh

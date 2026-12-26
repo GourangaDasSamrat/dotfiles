@@ -133,6 +133,8 @@ install_packages() {
 
   _select_tools || return 1
 
+  local failed=()
+
   echo "Updating system..."
   case "$PKG_MANAGER" in
   brew) brew update && brew upgrade ;;
@@ -140,16 +142,21 @@ install_packages() {
   dnf) $SUDO_CMD dnf upgrade --refresh -y ;;
   apt) $SUDO_CMD apt update && $SUDO_CMD apt upgrade -y ;;
   pacman) $SUDO_CMD pacman -Syu --noconfirm ;;
-  esac
+  esac || failed+=("system-update")
 
   # Extra repositories must be enabled before the packages that live in them.
   case "$PKG_MANAGER" in
-  dnf) _enable_copr_repos ;;
+  dnf) _enable_copr_repos || failed+=("copr-repos") ;;
   esac
 
   for tool in "${TOOLS[@]}"; do
-    _install_tool "$tool"
+    _install_tool "$tool" || failed+=("$tool")
   done
+
+  if ((${#failed[@]})); then
+    echo "Error: these steps failed: ${failed[*]}" >&2
+    return 1
+  fi
 }
 
 # ── Run if executed directly ──────────────────────────────────────────────────

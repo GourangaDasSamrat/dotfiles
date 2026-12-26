@@ -21,17 +21,11 @@ passphrase again:
 pkill -9 -f gpg
 pkill -9 -f pass
 find ~/.gnupg/ -name "*lock*" -delete 2>/dev/null
-pass git/push_pass
+echo test | gpg --clearsign > /dev/null
 ```
 
-The last line is only there to trigger the prompt. Use any command that needs
-`pass` or GPG, for example another `pass` entry, `gpg --decrypt <file>`, or a
-signed commit.
-
-::: tip
-`pass git/push_pass` prints the passphrase on screen. To trigger the prompt
-without showing it, send the output away: `pass git/push_pass > /dev/null`.
-:::
+The last line is only there to trigger the prompt. Any command that needs your
+key works, for example a signed commit.
 
 ::: warning
 `pkill -9 -f pass` matches **any** process whose command line contains the text
@@ -51,12 +45,10 @@ and configured. See [Secrets, pass & GPG](./secrets#_1-create-a-gpg-key).
 
 | Symptom                                               | Fix                                                                                                   |
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `git push` stops with `Could not retrieve passphrase` | The hook needs the `git/push_pass` entry: `pass insert git/push_pass`                                 |
 | Commit rejected by the `commit-msg` hook              | Use `type(scope): subject`. Valid types are listed in [Git Workflow](../git/workflow#commit-messages) |
 | `gpg: signing failed: Inappropriate ioctl for device` | `export GPG_TTY=$(tty)`. `.zshrc` already does this, so check you are not in a shell that skipped it  |
 | `gpg: signing failed: No secret key`                  | `user.signingkey` still points at the author's key. Override it in `~/.gitconfig.local`               |
 | Pushes fail with `Permission denied (publickey)`      | Pushes go over SSH and use `~/.ssh/id_ed25519`. Create or copy that key and add it to GitHub          |
-| You need to push once without the passphrase guard    | `git push --no-verify`                                                                                |
 
 Identity and signing setup: [Git Workflow](../git/workflow#identity-and-signing).
 
@@ -82,7 +74,7 @@ Full command list: [Shell Reference](../shell/reference).
 | Symptom                                                          | Fix                                                                                                                                       |
 | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `Unsupported OS or package manager`                              | Only `pkg`, `brew`, `dnf`, `apt` and `pacman` are detected                                                                                |
-| `install.sh` stops partway                                       | Run the steps one at a time with `./lib/*.sh`, or use `./setup.sh`. See [Getting Started](./getting-started#if-the-installer-stops-early) |
+| `install.sh` finishes with errors | Fix the cause shown above, then run the named step again from `scripts/`. See [Getting Started](./getting-started#if-the-installer-reports-errors) |
 | Fonts step fails on Linux                                        | It needs `curl` and `7z` (or `7zz`). Install both and run `./lib/fonts.sh` again                                                          |
 | Stow reports `existing target is neither a link nor a directory` | A real file is in the way. Move it aside and re-run `stow`. See [GNU Stow](./stow#fixing-conflicts)                                       |
 | Links point to the wrong place                                   | The repository is not at `~/dotfiles`. Move it there and run `stow -R <package>`                                                          |
@@ -99,8 +91,8 @@ Full command list: [Shell Reference](../shell/reference).
 ## FAQ
 
 **Can I use these dotfiles without `pass` and GPG?**
-Yes, but the `pre-push` hook then blocks every push. Either set up `pass` or use
-`git push --no-verify`. Commits will also fail until `commit.gpgsign` or the
+Yes. `git send-email` and the `env-save` / `env-load` helpers need `pass`, and
+commits will fail until `commit.gpgsign` or the
 signing key is overridden in `~/.gitconfig.local`.
 
 **Where do my machine-specific settings go?**

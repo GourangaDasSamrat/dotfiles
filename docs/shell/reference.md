@@ -7,9 +7,13 @@ command and behaviour the config adds.
 
 ## How it loads
 
-`~/.zshenv` points `ZDOTDIR` at `~/.config/zsh`. `.zshrc` then:
+`~/.zshenv` points `ZDOTDIR` at `~/.config/zsh`. In login shells,
+`~/.config/zsh/.zprofile` then loads Homebrew's `shellenv` (from `/opt/homebrew`
+or `/usr/local`), which sets `HOMEBREW_PREFIX`. Non-login shells inherit it from
+their parent. After that, `.zshrc`:
 
-1. exports `GPG_TTY` and sets up the completion cache,
+1. exports `GPG_TTY`, sets up the completion cache and adds the system, Termux
+   (`$PREFIX`) and Homebrew (`$HOMEBREW_PREFIX`) completion folders to `fpath`,
 2. bootstraps [antidote](https://github.com/mattmc3/antidote) (cloned to
    `~/.antidote` on first run) and loads the plugins,
 3. starts starship,
@@ -29,7 +33,7 @@ command and behaviour the config adds.
 | `plugins/pass`        | `env-save`, `env-load`                                    |
 | `user/aliases`        | All aliases                                               |
 | `functions/security`  | `gentoken`, `gensalt`, the vault auto-lock                |
-| `user/overrides`      | The safer `mkdir` and `rm`                                |
+| `user/overrides`      | `mkgit` and the safer `rm`                                 |
 | `functions/whois`     | `dzw`                                                     |
 | `functions/network`   | `serve`, `expose`, `isup`, `inspect`                      |
 | `functions/media`     | `yt`                                                      |
@@ -49,7 +53,7 @@ plugin, `fzf-tab`, `zsh-autosuggestions` and `zsh-syntax-highlighting` (kept las
 | `lt`                | Tree view (`eza --tree -a`), ignoring `.git`, `node_modules`, `target` and `.venv`                                              |
 | `cp`, `mv`          | Interactive and verbose (`-iv`)                                                                                                 |
 | `c`                 | Clear the shell with `clear` command.                                                                                           |
-| `mkdir <dir>`       | Creates the folder (with parents). With one argument it asks whether to `git init`, add a `README.md` and make the first commit |
+| `mkgit <dir>`       | Creates a new folder (with parents), then asks whether to `git init`, add a `README.md` and make the first commit |
 | `rm <paths>`        | Lists what will be deleted and asks for confirmation (default is **No**)                                                        |
 | `extract <archive>` | Detects the format and unpacks it in place                                                                                      |
 | `compress <path>`   | Opens an fzf menu to pick the format, then archives the file or folder                                                          |
@@ -64,9 +68,8 @@ plugin, `fzf-tab`, `zsh-autosuggestions` and `zsh-syntax-highlighting` (kept las
   files are moved to the trash. Otherwise the prompt warns that deletion is
   permanent.
 - Flags such as `-rf` are passed through only on the permanent-delete path.
-- `sudo rm` and `sudo mkdir` use the same functions with the real command
-  elevated. `sudo rm` never uses the trash, and `sudo mkdir` skips the `git init`
-  prompt.
+- `sudo rm` uses the same function with the real command elevated, and never
+  uses the trash.
 
 ### `extract` and `compress` formats
 
@@ -101,7 +104,7 @@ pbpaste > notes.txt                 # save the clipboard to a file
 
 | Command              | What it does                                                                                                                                                                        |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `serve [port] [-b]`  | Python HTTP server for the current folder. Prompts for a port (default 8000) and rejects ports already listening. `-b` / `--bind-all` binds `0.0.0.0` so other devices can reach it |
+| `serve [port] [-b]`  | Python HTTP server for the current folder. Prompts for a port (default 8000) and rejects ports already listening. Listens on `127.0.0.1` only. `-b` / `--bind-all` binds `0.0.0.0` so other devices can reach it |
 | `expose [port]`      | Opens a `cloudflared` quick tunnel to `localhost:<port>` (default prompt 4000) and prints the public `trycloudflare.com` URL. Ctrl+C stops it                                       |
 | `isup [host]`        | Follows redirects and reports ONLINE with the status code, an ISSUE for non-200 codes, or OFFLINE                                                                                   |
 | `inspect [host]`     | Shows selected response headers (server, content type, cache, security) and the TLS certificate start and expiry dates                                                              |
@@ -174,7 +177,7 @@ apt update       # unchanged
 | ---------- | ----------------------------------------------------------------------------------------------------------------- |
 | Navigation | `dot` → `~/dotfiles`, `dots` → `~/dotfiles/scripts`, `reload` re-sources the zsh config                           |
 | Go         | `gr` = `go run .`, `gb` = `go build`, `gmod` = `go mod`                                                           |
-| Cargo      | `cr` run, `cb` build, `ct` test, `cc` check, `cn` new, `ccl` clean, `cdoc` doc --open, `cdc` doc --no-deps --open |
+| Cargo      | `cr` run, `cb` build, `ct` test, `cck` check, `cn` new, `ccl` clean, `cdoc` doc --open, `cdc` doc --no-deps --open |
 | Misc       | `play` reads standard input and discards it (`cat > /dev/null`)                                                   |
 | Databases  | `usql` and `mongosh` start in quiet mode                                                                          |
 | Distro fix | `fd` → `fdfind`, `bat` → `batcat`, `wget` → `wget2` when only those names exist                                   |
@@ -221,10 +224,14 @@ The `debian` and `lf` aliases hard-code the user name `gouranga`. Edit them in
 Every directory change triggers two hooks:
 
 - **Python virtualenv** — entering a folder with `.venv`, `venv` or `.env`
-  activates it; leaving deactivates it.
+  activates it if you have approved it; leaving deactivates it. Activation runs a
+  script from that folder, so a new virtualenv only prints a notice. Run
+  `venv-trust` once to approve and activate it, or `venv-untrust` to revoke it.
+  Trust is tied to the path, not to the script's contents.
 - **Project tasks** — lists what you can run: Justfile recipes, otherwise Makefile
   targets, otherwise `package.json` scripts (labelled Bun or NPM by lockfile), plus
-  the services of a Docker Compose file.
+  the services of a Docker Compose file. Makefile targets are read from the file as
+  text, so nothing in it runs; targets from included files are not listed.
 
 `fnm` also switches Node versions automatically when a folder has a version file.
 
@@ -247,16 +254,16 @@ commands starting with a space. A filter keeps credentials out of
 
 ## Environment
 
-| Variable / setting | Value                                                                                                                      |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `EDITOR`, `VISUAL` | `hx` (Helix)                                                                                                               |
-| `PAGER`            | `less` with mouse support                                                                                                  |
-| `DOTFILES`         | `~/dotfiles`                                                                                                               |
-| `BAT_THEME`        | `Dracula`                                                                                                                  |
-| `PATH` additions   | LLVM (Homebrew), pnpm, bun, `~/.cargo/bin`, `~/go/bin`, `~/.local/bin`; missing folders are dropped and duplicates removed |
-| `sccache`          | When installed, used as the Rust and C/C++ compiler wrapper with a 10 GB cache in `~/.cache/sccache`                       |
-| `BROWSER`          | `firefox`                                                                                                                  |
-| Termux             | `SSH_AUTH_SOCK`, `TZ=Asia/Dhaka`, `SSL_CERT_FILE` and `XDG_DATA_HOME` are set                                              |
+| Variable / setting | Value                                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EDITOR`, `VISUAL` | `hx` (Helix)                                                                                                                                      |
+| `PAGER`            | `less` with mouse support                                                                                                                         |
+| `DOTFILES`         | `~/dotfiles`                                                                                                                                      |
+| `BAT_THEME`        | `Dracula`                                                                                                                                         |
+| `PATH` additions   | LLVM (`$HOMEBREW_PREFIX/opt/llvm/bin`), pnpm, bun, `~/.cargo/bin`, `~/go/bin`, `~/.local/bin`; missing folders are dropped and duplicates removed |
+| `sccache`          | When installed, wraps Rust builds and sets `CC="sccache cc"`, `CXX="sccache c++"`; 10 GB cache in `~/.local/share/sccache`                                              |
+| `BROWSER`          | `firefox`                                                                                                                                         |
+| Termux             | `SSH_AUTH_SOCK`, `TZ=Asia/Dhaka`, `SSL_CERT_FILE` and `XDG_DATA_HOME` are set                                                                     |
 
 ## Customising
 

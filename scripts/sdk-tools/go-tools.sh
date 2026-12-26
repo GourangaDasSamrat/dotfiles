@@ -95,8 +95,8 @@ else
   STRIP_FLAGS=(--strip-all)
 fi
 
-echo "Stripping Go binaries and adding symlink for golangci-lint..."
-strip "${STRIP_FLAGS[@]}" "$GOPATH/bin"/* && ln -s "$GOPATH/bin/golangci-lint" "$GOPATH/bin/golangci-lint-v2"
+echo "Stripping Go binaries..."
+strip "${STRIP_FLAGS[@]}" "$GOPATH/bin"/*
 
 # ─── Summary ─────────────────────────────────────────────────────────────────
 sdk_finish "Done! Your GOPATH/bin is ready to use."

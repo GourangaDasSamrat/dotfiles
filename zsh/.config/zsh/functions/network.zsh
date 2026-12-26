@@ -46,7 +46,7 @@ serve() {
 		python3 -m http.server "$port" --bind 0.0.0.0
 	else
 		_ok "Starting server on ${COLOR_CURSOR}http://localhost:$port${COLOR_RESET}"
-		python3 -m http.server "$port"
+		python3 -m http.server "$port" --bind 127.0.0.1
 	fi
 }
 
@@ -124,13 +124,13 @@ if ((${+commands[http]})); then
 
 		if [[ -n $status_code ]]; then
 			if [[ $status_code == 200 ]]; then
-				print -- "${COLOR_SUCCESS}✔ ONLINE${COLOR_RESET} [${COLOR_SUCCESS}$status_code OK${COLOR_RESET}]"
+				print -- "${COLOR_SUCCESS} ONLINE${COLOR_RESET} [${COLOR_SUCCESS}$status_code OK${COLOR_RESET}]"
 			else
-				print -- "${COLOR_WARNING}⚠ ISSUE${COLOR_RESET} [${COLOR_WARNING}$status_code${COLOR_RESET}]"
+				print -- "${COLOR_WARNING} ISSUE${COLOR_RESET} [${COLOR_WARNING}$status_code${COLOR_RESET}]"
 			fi
 			[[ -n $server_name ]] && print -- "${COLOR_NORMAL}Server: $server_name${COLOR_RESET}"
 		else
-			print -- "${COLOR_ERROR}✘ OFFLINE${COLOR_RESET} ${COLOR_NORMAL}(Connection Failed or Timeout)${COLOR_RESET}"
+			print -- "${COLOR_ERROR} OFFLINE${COLOR_RESET} ${COLOR_NORMAL}(Connection Failed or Timeout)${COLOR_RESET}"
 		fi
 		print
 	}

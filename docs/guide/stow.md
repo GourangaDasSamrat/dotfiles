@@ -12,7 +12,7 @@ symlinks.
 
 ```text
 ~/dotfiles/zsh/.config/zsh/.zshrc   →   ~/.config/zsh/.zshrc
-~/dotfiles/git/.gitconfig           →   ~/.gitconfig
+~/dotfiles/git/.config/git/config   →   ~/.config/git/config
 ~/dotfiles/git/.config/git/hooks/          →   ~/.config/git/hooks/
 ```
 
@@ -25,7 +25,7 @@ repository has to live at `~/dotfiles`: run from there, the parent is `~`.
 | --------------------- | -------------------------------------------------------- | :-----: |
 | `zsh`                 | `~/.zshenv`, `~/.config/zsh/`, `~/.config/starship.toml` |   yes   |
 | `bash`                | `~/.bashrc`                                              |   yes   |
-| `git`                 | `~/.gitconfig`, `~/.config/git/hooks/`                   |   yes   |
+| `git`                 | `~/.config/git/config`, `~/.config/git/hooks/`                   |   yes   |
 | `gh`                  | `~/.config/gh/` (GitHub CLI aliases, queries, scripts)   |   yes   |
 | `cspell`              | `~/.config/cspell/` (shared dictionaries)                |   yes   |
 | `vscode/vscode-linux` | `~/.config/Code/User/` (settings, keybindings, snippets) |   yes   |

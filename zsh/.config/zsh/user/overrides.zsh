@@ -47,27 +47,33 @@ _yn_prompt() {
 }
 
 # Registered with the sudo wrapper in utils.zsh; they run real commands via _exec_bin.
-_SUDO_AWARE+=(mkdir rm rm!)
+_SUDO_AWARE+=(rm rm!)
 
-mkdir() {
+# mkgit <dir>  — make a folder and optionally start a git repository in it
+mkgit() {
   emulate -L zsh
 
-  (( $# == 0 )) && { _exec_bin mkdir; return }
+  if (( $# != 1 )) || [[ $1 == -* ]]; then
+    _warn "Usage: mkgit <dir>"
+    return 1
+  fi
 
-  _exec_bin mkdir -p -- "$@" || return 1
-  # git init would run as the current user inside a root-owned dir, so skip it.
-  (( _sudo_active )) && return 0
-  (( $# == 1 )) || return 0
+  # "git add ." in an existing folder would commit whatever is already there.
+  local dir=$1
+  if [[ -e $dir ]]; then
+    _err "'$dir' already exists"
+    return 1
+  fi
+  command mkdir -p -- "$dir" || return 1
 
-  _yn_prompt "Initialize git repository in '$1'?"
+  _yn_prompt "Initialize git repository in '$dir'?"
 
   if (( REPLY == 1 )); then
     (
-      cd -- "$1" || exit 1
-      git init -q
-      print -- "# $1" > README.md
-      git add .
-      git commit -q -m 'chore: initialize repository with README'
+      cd -- "$dir" || exit 1
+      git init -q || exit 1
+      print -- "# ${dir:t}" > README.md
+      git add . && git commit -q -m 'chore: initialize repository with README' || exit 1
       _ok "Initialized git repo in ${COLOR_NORMAL}${PWD}/.git/${COLOR_RESET}"
     )
   else
@@ -154,13 +160,13 @@ rm() {
   (( _sudo_active )) && trash_cmd='' trash_note='trash is not used with sudo'
 
   print
-  print -- "${COLOR_WARNING}  ⚠  About to delete:${COLOR_RESET}"
+  print -- "${COLOR_WARNING}    About to delete:${COLOR_RESET}"
   print
 
   for item in "${targets[@]}"; do
-    if   [[ -d $item ]]; then print -- "    ${COLOR_TEXT}📁 $item${COLOR_RESET}"
-    elif [[ -f $item ]]; then print -- "    ${COLOR_TEXT}📄 $item${COLOR_RESET}"
-    else                      print -- "    ${COLOR_TEXT}🔗 $item${COLOR_RESET}"
+    if   [[ -d $item ]]; then print -- "    ${COLOR_TEXT} $item${COLOR_RESET}"
+    elif [[ -f $item ]]; then print -- "    ${COLOR_TEXT} $item${COLOR_RESET}"
+    else                      print -- "    ${COLOR_TEXT} $item${COLOR_RESET}"
     fi
   done
 
@@ -172,18 +178,28 @@ rm() {
 
   _yn_prompt 'Confirm deletion?'
 
+  local -i ret=0
   if (( REPLY == 1 )); then
     if [[ -n $trash_cmd ]]; then
-      ${=trash_cmd} "${targets[@]}"
-      _ok "Moved to trash"
+      if ${=trash_cmd} "${targets[@]}"; then
+        _ok "Moved to trash"
+      else
+        ret=$?
+        _err "Could not move everything to trash"
+      fi
     else
-      _exec_bin rm "${flags[@]}" "${targets[@]}"
-      _ok "Deleted permanently"
+      if _exec_bin rm "${flags[@]}" "${targets[@]}"; then
+        _ok "Deleted permanently"
+      else
+        ret=$?
+        _err "Deletion failed"
+      fi
     fi
   else
     print -- "${COLOR_NORMAL}  ○ Cancelled${COLOR_RESET}"
   fi
   print
+  return $ret
 }
 
 # NOTE: zsh's bang-history expansion can misfire on a bare `rm!` at the
