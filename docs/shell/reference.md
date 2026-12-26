@@ -284,5 +284,5 @@ from `core/colors`, so new commands match the existing look.
 
 ## Bash fallback
 
-`.bashrc` mirrors the core aliases, history hygiene and paths, for shells where zsh
-is not available.
+`.bashrc` mirrors the core aliases, history hygiene, paths, and the toolchain,
+editor and Termux environment variables, for shells where zsh is not available.

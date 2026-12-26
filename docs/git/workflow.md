@@ -108,7 +108,7 @@ lost.
 :::
 
 The GitHub CLI config adds contribution stats on top of these (`gh today`,
-`gh streak`, ...); see the GitHub CLI section of the README.
+`gh streak`, ...); see [GitHub CLI](./github-cli).
 
 ## Behaviour worth knowing
 

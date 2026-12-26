@@ -18,6 +18,9 @@ gh this-year-languages  # Top 5 languages used this year (by bytes)
 gh streak               # Calculate your current and longest commit streak
 ```
 
+`gh streak` only looks at the past year, so the longest streak it shows is not
+your all-time record.
+
 ## Past
 
 ```bash

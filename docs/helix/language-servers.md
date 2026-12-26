@@ -4,7 +4,7 @@ Install guide for all tools configured in `helix/languages.toml`.
 
 ## Prerequisites
 
-- Node.js (via nvm)
+- Node.js (via fnm)
 - Rust (via rustup)
 - Go
 

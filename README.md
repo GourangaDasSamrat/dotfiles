@@ -118,7 +118,7 @@ _every tool wears the same dracula_
 - **git** — conventional commits enforced · signed · delta · tidy aliases
 - **vs code** — nine profiles · biome / clangd / gopls / rust-analyzer · snippets · italic ligatures
 - **terminal** — ghostty · two-line starship prompt
-- **and more** — helix · claude code statusline · rofi · usql · mongosh · cspell
+- **and more** — helix · rofi · usql · mongosh · cspell
 
 > `install.sh` stows **zsh · bash · git · gh · cspell** and the vs code package. everything else is opt-in. see [gnu stow](https://dotfiles.gouranga.eu.org/guide/stow#opt-in-packages).
 

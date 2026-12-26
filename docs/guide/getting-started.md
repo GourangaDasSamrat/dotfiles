@@ -122,7 +122,7 @@ The installer cannot do these for you:
   See [Secrets, pass & GPG](./secrets).
 - **Git identity** — `git/.config/git/config` carries the author's name, email and
   signing key. Override them as described in [Git Workflow](../git/workflow#identity-and-signing).
-- **Opt-in configs** — Helix, Claude Code, rofi and others are not linked by
+- **Opt-in configs** — Helix, rofi and others are not linked by
   default. See [GNU Stow](./stow#opt-in-packages).
 
 ## If the installer reports errors
