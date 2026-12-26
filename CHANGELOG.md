@@ -1,3 +1,13 @@
+## [1.9.0] - 2026-12-26
+
+### 🚀 Features
+
+- *(zsh)* Add pbcopy and pbpaste support for Linux (Gouranga Das Samrat)
+
+### 🐛 Bug Fixes
+
+- *(zsh)* Add Termux clipboard support (Gouranga Das Samrat)
+- Harden setup scripts, shell config and git setup (Gouranga Das Samrat)
 ## [1.8.0] - 2026-12-25
 
 ### 🚀 Features
